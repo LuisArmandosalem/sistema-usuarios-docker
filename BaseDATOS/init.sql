@@ -22,7 +22,8 @@ SELECT nombre, apellido, fecha_nacimiento::date FROM (VALUES
     ('María', 'González', '1985-12-03'),
     ('Carlos', 'López', '1992-08-20'),
     ('Ana', 'Martínez', '1988-02-14'),
-    ('Pedro', 'Rodríguez', '1995-11-30')
+    ('Pedro', 'Rodríguez', '1995-11-30'),
+    ('Lulu', 'Quijano', '1995-11-30')
 ) AS v(nombre, apellido, fecha_nacimiento)
 WHERE NOT EXISTS (SELECT 1 FROM usuarios);
 
