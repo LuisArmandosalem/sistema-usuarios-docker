@@ -10,9 +10,14 @@ function httpRequest($url, $method = 'GET', $data = null) {
         'http' => [
             'header' => "Content-Type: application/json\r\n",
             'method' => $method,
-            'content' => $data ? json_encode($data) : null
+            'ignore_errors' => true
         ]
     ];
+    
+    if ($data !== null) {
+        $options['http']['content'] = json_encode($data);
+    }
+    
     $context = stream_context_create($options);
     $result = @file_get_contents($url, false, $context);
     return $result ? json_decode($result, true) : null;
@@ -41,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         httpRequest($apiBaseUrl, 'POST', $data);
         header('Location: ?action=list&success=Usuario creado correctamente');
         exit;
-    } elseif ($action === 'update' && isset($_POST['id'])) {
+    } elseif ($action === 'edit' && isset($_POST['id'])) {
         httpRequest($apiBaseUrl . '/' . $_POST['id'], 'PUT', $data);
         header('Location: ?action=list&success=Usuario actualizado correctamente');
         exit;
